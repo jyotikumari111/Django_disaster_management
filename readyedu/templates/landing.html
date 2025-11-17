@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}ReadyEdU | Prepare with Confidence{% endblock %}
+{% block content %}
+<section class="hero-card p-5 rounded-4 mb-5 text-white position-relative overflow-hidden">
+    <div class="row align-items-center">
+        <div class="col-lg-7">
+            <h1 class="display-5 fw-bold mb-3">Campus-ready disaster preparedness.</h1>
+            <p class="lead mb-4">
+                ReadyEdU helps colleges build resilient communities with micro-learning modules,
+                scenario-based quizzes, and actionable feedback loops.
+            </p>
+            {% if user.is_authenticated %}
+                <a class="btn btn-light btn-lg me-2" href="{% url 'dashboard:home' %}">Go to dashboard</a>
+            {% else %}
+                <a class="btn btn-light btn-lg me-2" href="{% url 'accounts:signup' %}">Get started</a>
+                <a class="btn btn-outline-light btn-lg" href="{% url 'accounts:login' %}">I already have an account</a>
+            {% endif %}
+        </div>
+        <div class="col-lg-5 text-lg-end mt-4 mt-lg-0">
+            <div class="glow-card p-4 rounded-4 bg-white text-dark shadow">
+                <h5 class="fw-semibold mb-3">Why it matters</h5>
+                <ul class="list-unstyled mb-0 small">
+                    <li class="mb-2">• Quick 10-minute preparedness lessons</li>
+                    <li class="mb-2">• Campus-specific action checklists</li>
+                    <li class="mb-2">• Data-driven insights for coordinators</li>
+                    <li>• Collaborative planning with students & faculty</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="row g-4">
+    <div class="col-md-4">
+        <div class="feature-card h-100">
+            <h3 class="h5 fw-semibold mb-3">Curated Learning Paths</h3>
+            <p class="mb-0">Modular lessons covering risk assessment, emergency communication, and first response essentials.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card h-100">
+            <h3 class="h5 fw-semibold mb-3">Awareness Quizzes</h3>
+            <p class="mb-0">Self-evaluate readiness with scenario-driven questions and get instant recommendations.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card h-100">
+            <h3 class="h5 fw-semibold mb-3">Actionable Feedback</h3>
+            <p class="mb-0">Close the loop with reflections and suggestions that help campus teams improve their response plans.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

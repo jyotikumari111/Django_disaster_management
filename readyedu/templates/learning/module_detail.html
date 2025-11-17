@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ module.title }} | ReadyEdU{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="module-card">
+            <div class="d-flex align-items-start justify-content-between mb-2">
+                <div>
+                    <span class="badge bg-primary-subtle text-primary text-uppercase small">{{ module.get_difficulty_display }}</span>
+                    <h1 class="h4 fw-semibold mt-2">{{ module.title }}</h1>
+                </div>
+                <span class="badge-soft d-inline-flex align-items-center gap-2">
+                    <span>⏱</span>
+                    {{ module.estimated_minutes }} mins
+                </span>
+            </div>
+            <p class="text-muted">{{ module.summary }}</p>
+            <hr>
+            <div class="module-body">
+                {{ module.content|linebreaks }}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="feedback-card mb-4">
+            <h2 class="h6 fw-semibold mb-3">Practice what you've learned</h2>
+            <p class="text-muted small mb-4">Reinforce your knowledge with a targeted quiz.</p>
+            <a class="btn btn-brand-gradient w-100" href="{% url 'quizzes:quiz_list' %}">Browse related quizzes</a>
+        </div>
+        <div class="feedback-card">
+            <h3 class="h6 fw-semibold mb-3">Need help?</h3>
+            <p class="text-muted small mb-0">Share your questions or campus-specific needs with coordinators using the feedback form.</p>
+            <a class="btn btn-outline-primary w-100 mt-3" href="{% url 'feedback:submit' %}">Give feedback</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | ReadyEdU{% endblock %}
+{% block content %}
+<div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 fw-semibold mb-1">Welcome back, {{ request.user.first_name|default:request.user.username }}!</h1>
+        <p class="text-muted mb-0">Keep your campus response team ready with quick wins and actionable insights.</p>
+    </div>
+    <a class="btn btn-brand-gradient" href="{% url 'feedback:submit' %}">Share feedback</a>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-sm-6">
+        <div class="metric-card h-100">
+            <span class="badge-soft small text-uppercase mb-2">Learning</span>
+            <h2 class="h4 fw-semibold mb-1">{{ metrics.modules_total }}</h2>
+            <p class="text-muted small mb-0">Modules available</p>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="metric-card h-100">
+            <span class="badge-soft small text-uppercase mb-2">Quizzes</span>
+            <h2 class="h4 fw-semibold mb-1">{{ metrics.quizzes_taken }}</h2>
+            <p class="text-muted small mb-0">Quizzes attempted</p>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="metric-card h-100">
+            <span class="badge-soft small text-uppercase mb-2">Success</span>
+            <h2 class="h4 fw-semibold mb-1">{{ metrics.pass_rate }}%</h2>
+            <p class="text-muted small mb-0">Personal pass rate</p>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="metric-card h-100">
+            <span class="badge-soft small text-uppercase mb-2">Engagement</span>
+            <h2 class="h4 fw-semibold mb-1">{{ metrics.feedback_submitted }}</h2>
+            <p class="text-muted small mb-0">Feedback entries</p>
+        </div>
+    </div>
+</div>
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="hero-card text-white p-4 mb-4">
+            <div class="d-flex align-items-start justify-content-between flex-wrap gap-3">
+                <div>
+                    <span class="badge-soft text-uppercase small mb-2">Featured learning</span>
+                    <h2 class="h4 fw-semibold mb-1">Continue building readiness</h2>
+                    <p class="mb-0 opacity-75 small">Catch up on micro-lessons curated for disaster response teams.</p>
+                </div>
+                <a class="btn btn-light btn-sm" href="{% url 'learning:module_list' %}">Explore all modules</a>
+            </div>
+        </div>
+        <div class="row g-3">
+            {% for module in featured_modules %}
+                <div class="col-md-6">
+                    <div class="module-card h-100 position-relative">
+                        <div class="d-flex align-items-start justify-content-between mb-2">
+                            <h3 class="h5 fw-semibold mb-0">{{ module.title }}</h3>
+                            <span class="badge bg-primary-subtle text-primary text-uppercase small">{{ module.get_difficulty_display }}</span>
+                        </div>
+                        <p class="text-muted small mb-3">{{ module.summary|truncatewords:24 }}</p>
+                        <span class="badge-soft d-inline-flex align-items-center gap-2">
+                            <span>⏱</span>
+                            {{ module.estimated_minutes }} minute lesson
+                        </span>
+                        <a class="stretched-link" href="{% url 'learning:module_detail' module.pk %}"></a>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-light border mb-0">No modules yet. Administrators can add them in the admin panel.</div>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="feedback-card mt-4">
+            <div class="d-flex align-items-start justify-content-between flex-wrap gap-3 mb-3">
+                <div>
+                    <h2 class="h5 fw-semibold mb-1">Recent quiz performance</h2>
+                    <p class="text-muted small mb-0">Track how you are progressing across different risk scenarios.</p>
+                </div>
+                <a class="btn btn-outline-light btn-sm text-primary border-primary" href="{% url 'quizzes:quiz_list' %}">See all quizzes</a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for attempt in recent_attempts %}
+                    <div class="list-group-item py-3">
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                            <div>
+                                <h3 class="h6 fw-semibold mb-1">{{ attempt.quiz.title }}</h3>
+                                <p class="text-muted small mb-0">Completed on {{ attempt.completed_at|date:"M j, Y" }}</p>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge {% if attempt.passed %}bg-success-subtle text-success{% else %}bg-warning-subtle text-warning{% endif %} text-uppercase small d-inline-flex align-items-center gap-1">
+                                    {% if attempt.passed %}Passed{% else %}Review{% endif %}
+                                </span>
+                                <div class="fw-semibold mt-1">{{ attempt.score }}%</div>
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="list-group-item">
+                        <p class="text-muted small mb-0">You haven't taken any quizzes yet. Start with a featured module, then test your knowledge.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="feedback-card mb-4">
+            <h2 class="h6 fw-semibold mb-3">Try a new quiz</h2>
+            <p class="text-muted small mb-3">Boost confidence with quick scenario checks.</p>
+            <div class="d-grid gap-3">
+                {% for quiz in quizzes_to_try %}
+                    <div class="border rounded-4 p-3">
+                        <h3 class="h6 fw-semibold mb-1">{{ quiz.title }}</h3>
+                        <p class="text-muted small mb-2">{{ quiz.description|truncatewords:18|default:"Scenario-based awareness check." }}</p>
+                        <div class="d-flex justify-content-between text-muted small mb-3">
+                            <span>{{ quiz.total_questions }} questions</span>
+                            <span>Passing {{ quiz.passing_score }}%</span>
+                        </div>
+                        <a class="btn btn-brand-gradient w-100 btn-sm" href="{% url 'quizzes:take_quiz' quiz.pk %}">Start quiz</a>
+                    </div>
+                {% empty %}
+                    <p class="text-muted small mb-0">Great work! You've explored all quizzes. Keep revisiting modules to reinforce key concepts.</p>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="feedback-card">
+            <h2 class="h6 fw-semibold mb-3">Latest feedback</h2>
+            <p class="text-muted small mb-3">Collaborate with coordinators to strengthen the plan.</p>
+            <div class="d-grid gap-3">
+                {% for entry in latest_feedback %}
+                    <div class="border rounded-3 p-3 small">
+                        <div class="d-flex align-items-start justify-content-between mb-1">
+                            <span class="fw-semibold text-capitalize">{{ entry.category }}</span>
+                            <span class="text-muted">{{ entry.created_at|date:"M j" }}</span>
+                        </div>
+                        <p class="mb-0 text-muted">{{ entry.message|truncatewords:20 }}</p>
+                    </div>
+                {% empty %}
+                    <p class="text-muted small mb-0">Share your ideas or campus needs to guide future improvements.</p>
+                {% endfor %}
+            </div>
+            <a class="btn btn-outline-primary w-100 mt-3" href="{% url 'feedback:submit' %}">Submit new feedback</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

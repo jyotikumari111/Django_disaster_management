@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ quiz.title }} | Quiz{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="feedback-card">
+            <div class="d-flex align-items-start justify-content-between mb-3">
+                <div>
+                    <span class="badge-soft d-inline-flex align-items-center gap-2 mb-2">
+                        <span>🧭</span>
+                        {{ quiz.question_count }} questions
+                    </span>
+                    <h1 class="h4 fw-semibold mb-2">{{ quiz.title }}</h1>
+                    <p class="text-muted small mb-0">{{ quiz.description }}</p>
+                </div>
+                <span class="badge bg-primary-subtle text-primary text-uppercase small">Passing {{ quiz.passing_score }}%</span>
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-4">
+                        <h2 class="h6 fw-semibold">{{ forloop.counter }}. {{ field.label }}</h2>
+                        {% for radio in field %}
+                            <div class="form-check my-2">
+                                {{ radio.tag }}
+                                <label class="form-check-label ms-2" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+                            </div>
+                        {% endfor %}
+                        {% for error in field.errors %}
+                            <div class="invalid-feedback d-block">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+                <button class="btn btn-brand-gradient w-100 py-2" type="submit">Submit answers</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

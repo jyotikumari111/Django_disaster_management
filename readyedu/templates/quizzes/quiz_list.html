@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Quizzes | ReadyEdU{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 fw-semibold mb-1">Awareness quizzes</h1>
+        <p class="text-muted mb-0">Check understanding and highlight areas for improvement.</p>
+    </div>
+    <a class="btn btn-brand-gradient" href="{% url 'dashboard:home' %}">Back to dashboard</a>
+</div>
+<div class="row g-4">
+    {% for quiz in quizzes %}
+        <div class="col-md-6 col-lg-4">
+            <div class="feedback-card h-100 position-relative">
+                <h2 class="h5 fw-semibold mb-2">{{ quiz.title }}</h2>
+                <p class="text-muted small mb-3">{{ quiz.description|default:"This quiz will test your campus readiness knowledge." }}</p>
+                <div class="d-flex align-items-center justify-content-between small text-muted mb-3">
+                    <span>{{ quiz.question_count }} questions</span>
+                    <span>Passing: {{ quiz.passing_score }}%</span>
+                </div>
+                {% if quiz.module %}
+                    <p class="badge-soft mb-3">Pairs with <strong>{{ quiz.module.title }}</strong></p>
+                {% endif %}
+                {% if quiz.user_attempt %}
+                    <div class="alert alert-success py-2 small mb-3">
+                        Last score: <strong>{{ quiz.user_attempt.score }}%</strong>
+                        {% if quiz.user_attempt.passed %}
+                            <span class="ms-1">✅ Passed</span>
+                        {% else %}
+                            <span class="ms-1">↺ Try again</span>
+                        {% endif %}
+                    </div>
+                {% endif %}
+                <a class="btn btn-brand-gradient w-100 stretched-link" href="{% url 'quizzes:take_quiz' quiz.pk %}">Take quiz</a>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info mb-0">No quizzes available yet. Administrators can add them in the admin panel.</div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
+

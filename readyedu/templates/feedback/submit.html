@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Submit Feedback | ReadyEdU{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="h3 fw-semibold mb-1">Share your feedback</h1>
+                <p class="text-muted mb-0">Help us improve disaster preparedness education for your campus.</p>
+            </div>
+            <a class="btn btn-outline-primary" href="{% url 'dashboard:home' %}">Back to dashboard</a>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="feedback-card">
+                    <h2 class="h5 fw-semibold mb-3">Submit new feedback</h2>
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label fw-medium" for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>
+                            {{ form.category }}
+                            {% for error in form.category.errors %}
+                                <div class="invalid-feedback d-block">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-medium" for="{{ form.message.id_for_label }}">{{ form.message.label }}</label>
+                            {{ form.message }}
+                            {% if form.message.help_text %}
+                                <div class="form-text">{{ form.message.help_text }}</div>
+                            {% endif %}
+                            {% for error in form.message.errors %}
+                                <div class="invalid-feedback d-block">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <button class="btn btn-brand-gradient w-100 py-2" type="submit">Submit feedback</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="feedback-card">
+                    <h2 class="h6 fw-semibold mb-3">Your recent feedback</h2>
+                    <div class="d-grid gap-3">
+                        {% for entry in recent_feedback %}
+                            <div class="border rounded-3 p-3 small">
+                                <div class="d-flex align-items-start justify-content-between mb-1">
+                                    <span class="fw-semibold text-capitalize">{{ entry.category }}</span>
+                                    <span class="text-muted">{{ entry.created_at|date:"M j" }}</span>
+                                </div>
+                                <p class="mb-0 text-muted">{{ entry.message|truncatewords:20 }}</p>
+                            </div>
+                        {% empty %}
+                            <p class="text-muted small mb-0">You haven't submitted any feedback yet. Share your ideas to help improve the platform!</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

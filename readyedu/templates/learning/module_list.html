@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Learning Modules | ReadyEdU{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 fw-semibold mb-1">Learning modules</h1>
+        <p class="text-muted mb-0">Explore curated lessons to build confident response teams.</p>
+    </div>
+    <a class="btn btn-brand-gradient" href="{% url 'dashboard:home' %}">Back to dashboard</a>
+</div>
+{% if featured_modules %}
+    <div class="row g-3 mb-4">
+        {% for module in featured_modules %}
+            <div class="col-md-4">
+                <div class="hero-card text-white h-100 p-4">
+                    <span class="badge-soft mb-3 d-inline-flex align-items-center gap-1"><span>⭐</span> Featured</span>
+                    <h3 class="h5 fw-semibold">{{ module.title }}</h3>
+                    <p class="small opacity-75 mb-3">{{ module.summary }}</p>
+                    <div class="d-flex align-items-center justify-content-between small">
+                        <span class="badge bg-light text-primary text-uppercase">{{ module.get_difficulty_display }}</span>
+                        <span class="opacity-75">{{ module.estimated_minutes }} min</span>
+                    </div>
+                    <a class="btn btn-light btn-sm mt-4 stretched-link" href="{% url 'learning:module_detail' module.pk %}">View lesson</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+<div class="row g-4">
+    {% for module in modules %}
+        <div class="col-md-6 col-lg-4">
+            <div class="module-card h-100 position-relative">
+                <div class="d-flex align-items-start justify-content-between mb-3">
+                    <h3 class="h5">{{ module.title }}</h3>
+                    <span class="badge bg-primary-subtle text-primary text-uppercase">{{ module.get_difficulty_display }}</span>
+                </div>
+                <p class="text-muted small mb-3">{{ module.summary|truncatewords:24 }}</p>
+                <span class="badge-soft d-inline-flex align-items-center gap-2">
+                    <span>⏱</span>
+                    {{ module.estimated_minutes }} minute lesson
+                </span>
+                <a class="stretched-link" href="{% url 'learning:module_detail' module.pk %}"></a>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info mb-0">No modules have been added yet. Head to the admin area to create your first lesson.</div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
+

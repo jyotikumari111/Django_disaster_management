@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Quiz Result | {{ quiz.title }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="feedback-card text-center">
+            <span class="badge-soft d-inline-flex align-items-center justify-content-center gap-2 mb-3">
+                <span>📊</span>
+                Your quiz summary
+            </span>
+            <h1 class="display-6 fw-semibold mb-3">{{ attempt.score }}%</h1>
+            {% if attempt.passed %}
+                <p class="text-success fw-medium">Excellent! You passed this quiz.</p>
+            {% else %}
+                <p class="text-warning fw-medium">You're almost there. Review the module and try again.</p>
+            {% endif %}
+            <div class="mt-4 d-grid gap-3">
+                <a class="btn btn-brand-gradient" href="{% url 'quizzes:take_quiz' quiz.pk %}">Retake quiz</a>
+                {% if quiz.module %}
+                    <a class="btn btn-outline-primary" href="{% url 'learning:module_detail' quiz.module.pk %}">Review module</a>
+                {% endif %}
+                <a class="btn btn-light border" href="{% url 'dashboard:home' %}">Return to dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
